@@ -1,0 +1,30 @@
+Description:
+Timber Orbit Pro is a cosy 3D arcade game set on tiny low-poly planets. Drive your saw-truck around little round worlds, chop trees, haul logs to the launch pad and replant saplings so every planet stays green. Each level takes just a few minutes, and every tree you chop can grow back.
+
+Feature:
+• 12 levels across 4 colourful planets: Sprout, Dune, Frost and Ember
+• Each planet has a twist: sand slows your truck, ice makes it drift, and Ember is full of rocks and crystal trees
+• Real 3D planets that curve beneath your wheels
+• Eco Balance meter that rewards you for replanting
+• Rare golden trees worth 5 wood, and quick chops that build combos
+• Garage upgrades: a longer-reaching saw, a faster engine and a bigger cargo bed
+• Seed Drop: a bonus one-tap arcade game on a spinning planet
+• Planet pictures and run history to track your progress
+• Fun sounds and haptic feedback
+
+How to play:
+• Drive and steer your truck with the joystick
+• Touch trees with the saw to chop them; the logs stack up on your truck
+• Drive onto the glowing launch pad to deliver your wood
+• Tap Plant near a stump to grow a new tree
+• Deliver the wood goal to finish the level
+• Earn up to 3 stars by beating the par time and keeping the Eco Balance at 60% or more
+• Spend crystals in the Garage to upgrade your truck
+
+Benefits:
+• Short, relaxing levels, perfect for quick breaks
+• Easy to learn, with stars for players who want a challenge
+• A gentle message about caring for nature: chop, then replant
+• No ads, no in-app purchases and no data collected
+• Plays fully offline, anywhere
+• Suitable for all ages

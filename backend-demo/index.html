@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151d">
+  <title>Timber Orbit · A/B &amp; Game Link Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#top" aria-label="Timber Orbit console home">
+        <span class="brand-mark">TO</span>
+        <span><b>Timber Orbit</b><small>DEVELOPER CONSOLE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <div class="app-select"><span class="app-icon">🌱</span><span><b>Timber Orbit Pro</b><small>iOS application</small></span><span class="chevron">⌄</span></div>
+      <nav aria-label="Main navigation">
+        <a class="nav-item" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-item active" href="#game-link"><span>↗</span> A/B &amp; Redirect</a>
+        <a class="nav-item" href="#preview"><span>▣</span> App preview</a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="demo-avatar">D</div>
+        <span><b>Demo workspace</b><small id="sidebar-mode">Local / Backend</small></span>
+        <span class="dots">•••</span>
+      </div>
+    </aside>
+
+    <main id="top">
+      <header class="topbar">
+        <div class="crumb">Applications <span>/</span> <b>Timber Orbit Pro</b></div>
+        <div class="top-actions"><span class="local-pill" id="connection-pill"><i></i> <span id="connection-label">LOCAL DEMO</span></span><button class="help" type="button" aria-label="About this console">?</button></div>
+      </header>
+
+      <section class="content" id="overview">
+        <div class="eyebrow"><span class="eyebrow-line"></span> APP CONFIGURATION</div>
+        <div class="title-row">
+          <div><h1>Orbit Portal &amp; Game Link</h1><p class="subtitle">Configure Standard mode (game) or Portal mode (<code>/orbit-portal</code>) and the More Games card.</p></div>
+          <span class="saved-state" id="save-state"><i></i> All changes saved</span>
+        </div>
+
+        <section class="auth-bar" id="auth-bar" hidden>
+          <form id="login-form" class="auth-form" novalidate>
+            <span class="auth-title">Backend Admin Sign-In</span>
+            <input id="admin-email" type="email" placeholder="admin@example.com" autocomplete="username" required>
+            <input id="admin-password" type="password" placeholder="Admin password" autocomplete="current-password" required>
+            <button class="save-button" type="submit">Sign in</button>
+            <span class="auth-status" id="auth-status"></span>
+          </form>
+        </section>
+
+        <section class="auth-bar file-warning" id="file-warning" hidden>
+          <b>This page is opened as a local file, so changes will NOT reach the iOS app.</b>
+          Start the backend (<code>python3 backend/local_dev_server.py</code>) and open
+          <a href="http://localhost:3000/admin/">http://localhost:3000/admin/</a>, then sign in and save.
+        </section>
+
+        <div class="stats" aria-label="Application details">
+          <article class="stat-card"><span class="stat-icon purple">▣</span><div><small>ACTIVE MODE</small><b id="mode-summary">Standard · Game</b></div></article>
+          <article class="stat-card"><span class="stat-icon green">◉</span><div><small>PORTAL ENDPOINT</small><b id="portal-endpoint">/orbit-portal (inactive)</b></div></article>
+          <article class="stat-card"><span class="stat-icon amber">↗</span><div><small>LINK STATUS</small><b id="status-summary">Not configured</b></div></article>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="panel config-panel" id="game-link" aria-labelledby="config-heading">
+            <div class="panel-heading">
+              <div><span class="section-kicker">ROUTING &amp; PROMOTION</span><h2 id="config-heading">Orbit Portal &amp; Game Link</h2></div>
+              <span class="draft-chip" id="storage-chip"><i></i> <span id="storage-label">Browser demo</span></span>
+            </div>
+            <p class="panel-copy">Set Portal mode to activate the backend <code>/orbit-portal</code> route and return the target URL to the app.</p>
+
+            <form id="config-form" novalidate>
+              <div class="mode-group" role="radiogroup" aria-label="Orbit Mode">
+                <label class="mode-option">
+                  <input type="radio" name="orbitMode" value="standard" id="mode-standard" checked>
+                  <span><b>Standard</b><small>Main game</small></span>
+                </label>
+                <label class="mode-option">
+                  <input type="radio" name="orbitMode" value="portal" id="mode-portal">
+                  <span><b>Orbit Portal</b><small>Open portal URL</small></span>
+                </label>
+              </div>
+
+              <div class="field">
+                <div class="label-row"><label for="portal-url">Orbit Portal URL</label><span>HTTPS REQUIRED FOR PORTAL MODE</span></div>
+                <div class="url-input"><span>↗</span><input id="portal-url" type="url" inputmode="url" placeholder="https://example.com/..." autocomplete="url"></div>
+                <small class="field-help">Used by <code>GET /orbit-portal</code> and returned by <code>GET /api/config</code> when Portal mode is active.</small>
+                <p class="field-error" id="portal-error" aria-live="polite"></p>
+              </div>
+
+              <hr class="section-divider">
+
+              <label class="toggle-row" for="enabled">
+                <span><b>Show “More Games” card</b><small>Optional App Store link card in Mode A</small></span>
+                <span class="switch"><input id="enabled" type="checkbox"><span class="slider"></span></span>
+              </label>
+
+              <div class="field">
+                <div class="label-row"><label for="game-title">Game title</label><span>OPTIONAL</span></div>
+                <input id="game-title" type="text" maxlength="60" placeholder="For example, Star Grove">
+              </div>
+
+              <div class="field">
+                <div class="label-row"><label for="game-url">App Store URL</label><span>OPTIONAL HTTPS</span></div>
+                <div class="url-input"><span>↗</span><input id="game-url" type="url" inputmode="url" placeholder="https://apps.apple.com/app/…" autocomplete="url"></div>
+                <p class="field-error" id="url-error" aria-live="polite"></p>
+              </div>
+
+              <div class="form-footer"><span id="footer-hint"><span class="lock">⌑</span> Saved in browser unless signed in</span><div><button class="reset-button" id="reset" type="button">Reset</button><button class="save-button" type="submit"><span>Save config</span><span aria-hidden="true">→</span></button></div></div>
+            </form>
+          </section>
+
+          <section class="panel preview-panel" id="preview" aria-labelledby="preview-heading">
+            <div class="panel-heading preview-heading">
+              <div><span class="section-kicker">LIVE PREVIEW</span><h2 id="preview-heading">In-app placement</h2></div>
+              <span class="device-label"><span>▯</span> iPhone</span>
+            </div>
+            <div class="phone-stage">
+              <div class="phone">
+                <div class="phone-screen" id="phone-screen">
+                  <div class="phone-status"><span>9:41</span><span>●●●  ▰</span></div>
+                  <div class="game-top"><span class="tiny-logo">TO</span><span class="game-name">TIMBER ORBIT PRO</span><span class="gear">⚙</span></div>
+                  <div id="preview-mode-a">
+                    <div class="planet-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet"><span class="tree t1">♠</span><span class="tree t2">♠</span><span class="tree t3">♠</span><span class="truck">▰</span></div><span class="spark s1">✦</span><span class="spark s2">✦</span></div>
+                    <div class="welcome">Keep exploring</div>
+                    <div class="subwelcome">Your next tiny world is waiting.</div>
+                    <div class="play-preview">Continue playing <span>→</span></div>
+                    <div class="more-label">MORE TO EXPLORE</div>
+                    <a class="promo-card" id="promo-card" href="#preview" target="_blank" rel="noopener noreferrer" aria-label="More Games preview">
+                      <span class="promo-art"><span class="promo-glyph">✦</span></span>
+                      <span class="promo-text"><b id="preview-title">Your next game</b><small>Take a look on the App Store</small><em>VIEW GAME <span>↗</span></em></span>
+                    </a>
+                    <div class="phone-nav"><span>◉<small>PLANETS</small></span><span>◇<small>GARAGE</small></span><span>◷<small>HISTORY</small></span></div>
+                  </div>
+                  <div id="preview-mode-portal" hidden>
+                    <div class="redirect-preview">
+                      <span class="redirect-badge">ORBIT PORTAL · ACTIVE</span>
+                      <h3>Opening destination</h3>
+                      <p id="preview-portal-url">No URL configured</p>
+                      <a class="play-preview redirect-cta" id="preview-portal-link" href="/orbit-portal" target="_blank" rel="noopener noreferrer">Test Orbit Portal <span>↗</span></a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="preview-caption"><span>✦</span> Preview updates after you save the configuration.</p>
+          </section>
+        </div>
+
+        <footer><span>Timber Orbit Pro · Console</span><span>Backend endpoint: <code>/api/config</code> &amp; <code>/b</code></span></footer>
+      </section>
+    </main>
+  </div>
+  <dialog id="about-dialog"><div class="dialog-inner"><button class="dialog-close" type="button" aria-label="Close">×</button><span class="section-kicker">ABOUT THIS CONSOLE</span><h2>A/B /b Redirect &amp; Game Link</h2><p>When served by the backend (<code>/admin/</code>), sign in with your admin credentials to update MongoDB and activate <code>GET /b</code> and <code>GET /api/config</code>. When opened locally as a static file, settings are stored in browser local storage.</p><button class="save-button dialog-done" type="button">Got it</button></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
